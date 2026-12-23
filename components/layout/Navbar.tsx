@@ -73,6 +73,13 @@ export default function Navbar() {
   const navRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setPaletteOpen(false);
+    setMoreOpen(false);
+    setSearchOpen(false);
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
         setPaletteOpen(false);
