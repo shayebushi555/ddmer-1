@@ -11,12 +11,6 @@ import { SiteConfigProvider } from "@/components/providers/SiteConfigProvider";
 import BackgroundRenderer from "@/components/layout/BackgroundRenderer";
 import Navbar from "@/components/layout/Navbar";
 import ClientWidgets from "@/components/layout/ClientWidgets";
-import ClickEffect from "@/components/ui/ClickEffect";
-import RadialMenu from "@/components/ui/RadialMenu";
-import MouseTrail from "@/components/ui/MouseTrail";
-import SeasonalEffect from "@/components/ui/SeasonalEffect";
-import KiraSparkle from "@/components/ui/KiraSparkle";
-import WelcomeScreen from "@/components/layout/WelcomeScreen";
 import VisitorTracker from "@/components/layout/VisitorTracker";
 import { getDbSiteConfig } from "@/app/lib/site-config-db";
 import { siteConfig } from "@/siteConfig";
@@ -36,6 +30,19 @@ const notoSerifSC = Noto_Serif_SC({
   subsets: ["latin"],
   weight: ["400", "700"],
 });
+
+const themeInitScript = `
+(function(){
+  try {
+    var saved = localStorage.getItem('theme');
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+    var hue = localStorage.getItem('hue');
+    document.documentElement.style.setProperty('--hue', hue !== null ? hue : '250');
+  } catch (e) {}
+})();
+`;
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
@@ -71,7 +78,7 @@ export default async function RootLayout({
   try {
     dbConfig = await getDbSiteConfig();
   } catch {
-    // fallback to empty, Provider will use siteConfig fallback
+    // fallback to siteConfig
   }
 
   return (
@@ -80,23 +87,20 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${notoSerifSC.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-full flex flex-col font-sans">
         <SiteConfigProvider initialConfig={dbConfig}>
           <ThemeProvider>
             <EffectProvider>
-              <WelcomeScreen />
               <BackgroundProvider>
                 <MusicProvider>
                   <ToastProvider>
                     <BackgroundRenderer />
                     <VisitorTracker />
-                    <ClickEffect />
-                    <RadialMenu />
-                    <MouseTrail />
-                    <SeasonalEffect />
-                    <KiraSparkle />
                     <Navbar />
-                    <main className="flex-1 pt-16">
+                    <main className="flex-1 w-full">
                       {children}
                     </main>
                     <ClientWidgets />
