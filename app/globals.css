@@ -3,97 +3,166 @@
 /* Tailwind CSS 4 class-based dark mode */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* 防止滚动条出现/消失导致页面抖动 — 始终显示滚动条 */
+/* ========== Fuwari 实时色相主题体系 ========== */
+:root {
+  --hue: 250;
+  --page-width: 75rem;
+  --radius-lg: 1rem;
+  --radius-md: 0.75rem;
+
+  /* 亮色模式 */
+  --page-bg: hsl(var(--hue), 24%, 95%);
+  --card-bg: #ffffff;
+  --float-bg: rgba(255, 255, 255, 0.92);
+  --primary: hsl(var(--hue), 72%, 56%);
+  --primary-hover: hsl(var(--hue), 74%, 48%);
+  --btn-plain-bg-hover: hsl(var(--hue), 42%, 93%);
+  --btn-regular-bg: hsl(var(--hue), 45%, 94%);
+  --btn-regular-bg-hover: hsl(var(--hue), 48%, 89%);
+  --btn-content: hsl(var(--hue), 58%, 42%);
+  --enter-btn-bg: hsl(var(--hue), 45%, 95%);
+  --enter-btn-bg-hover: hsl(var(--hue), 50%, 90%);
+  --text-90: rgba(17, 24, 39, 0.92);
+  --text-75: rgba(17, 24, 39, 0.74);
+  --text-50: rgba(17, 24, 39, 0.52);
+  --line-divider: rgba(17, 24, 39, 0.08);
+  --line-dashed: rgba(17, 24, 39, 0.14);
+  --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.035);
+  --shadow-float: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+html.dark {
+  --page-bg: hsl(var(--hue), 20%, 11%);
+  --card-bg: hsl(var(--hue), 18%, 16%);
+  --float-bg: hsla(var(--hue), 18%, 16%, 0.94);
+  --primary: hsl(var(--hue), 78%, 68%);
+  --primary-hover: hsl(var(--hue), 82%, 74%);
+  --btn-plain-bg-hover: hsl(var(--hue), 22%, 23%);
+  --btn-regular-bg: hsl(var(--hue), 24%, 22%);
+  --btn-regular-bg-hover: hsl(var(--hue), 28%, 28%);
+  --btn-content: hsl(var(--hue), 75%, 76%);
+  --enter-btn-bg: hsl(var(--hue), 22%, 21%);
+  --enter-btn-bg-hover: hsl(var(--hue), 26%, 27%);
+  --text-90: rgba(248, 250, 252, 0.94);
+  --text-75: rgba(226, 232, 240, 0.78);
+  --text-50: rgba(148, 163, 184, 0.78);
+  --line-divider: rgba(255, 255, 255, 0.09);
+  --line-dashed: rgba(255, 255, 255, 0.16);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
 html {
   overflow-y: scroll;
+  background-color: var(--page-bg);
+  color: var(--text-90);
 }
 
-/* 禁用页面文字选中（输入框和代码块除外） */
 body {
-  -webkit-user-select: none;
-  user-select: none;
+  background-color: var(--page-bg);
+  color: var(--text-90);
+  overflow-x: hidden;
 }
 
-input, textarea, [contenteditable], .prose, code, pre {
-  -webkit-user-select: text;
-  user-select: text;
+html.dark,
+html.dark body {
+  background-color: var(--page-bg);
+  color: var(--text-90);
 }
 
-/* ========== 毛玻璃基础样式 ========== */
-
-/* backdrop-filter 由 Tailwind 类自行处理，不全局覆盖 */
-
-/* 毛玻璃卡片 */
-.glass-card {
-  background: rgba(255, 255, 255, 0.4);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  border-radius: 16px;
+/* ========== Fuwari 圆角卡片（全局兼容全站原有页面） ========== */
+.glass-card,
+.fuwari-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--line-divider);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-lg);
 }
 
-/* 暗色模式毛玻璃 */
-.dark .glass-card {
-  background: rgba(30, 41, 59, 0.5);
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+.dark .glass-card,
+.dark .fuwari-card {
+  background-color: var(--card-bg);
+  border-color: var(--line-divider);
+  box-shadow: var(--shadow-card);
 }
 
-/* 毛玻璃按钮 */
 .glass-button {
-  background: rgba(255, 255, 255, 0.3);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 12px;
-  transition: all 0.3s ease;
+  background-color: var(--btn-regular-bg);
+  color: var(--btn-content);
+  border: 1px solid var(--line-divider);
+  border-radius: var(--radius-md);
+  transition: background-color 0.16s ease, transform 0.16s ease;
 }
 
 .glass-button:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background-color: var(--btn-regular-bg-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.dark .glass-button {
-  background: rgba(51, 65, 85, 0.5);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-.dark .glass-button:hover {
-  background: rgba(71, 85, 105, 0.6);
-}
-
-/* 毛玻璃输入框 */
 .glass-input {
-  background: rgba(255, 255, 255, 0.3);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 12px;
-  padding: 0.75rem 1rem;
+  background-color: var(--page-bg);
+  color: var(--text-90);
+  border: 1px solid var(--line-divider);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.9rem;
   outline: none;
-  transition: all 0.3s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .glass-input:focus {
-  border-color: rgba(99, 102, 241, 0.5);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px hsla(var(--hue), 72%, 56%, 0.18);
 }
 
-.dark .glass-input {
-  background: rgba(51, 65, 85, 0.5);
-  border-color: rgba(255, 255, 255, 0.1);
+/* Fuwari 标志性标题左侧竖条 */
+.fuwari-title-bar {
+  position: relative;
+  padding-left: 0.75rem;
 }
 
-.dark .glass-input:focus {
-  border-color: rgba(129, 140, 248, 0.5);
-  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.1);
+.fuwari-title-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 1.05em;
+  border-radius: 999px;
+  background-color: var(--primary);
+}
+
+/* Fuwari 色相滑块 */
+.fuwari-hue-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1.5rem;
+  border-radius: 0.5rem;
+  outline: none;
+  background: linear-gradient(
+    to right,
+    hsl(0, 72%, 62%),
+    hsl(60, 72%, 55%),
+    hsl(120, 62%, 52%),
+    hsl(180, 68%, 50%),
+    hsl(240, 72%, 62%),
+    hsl(300, 70%, 60%),
+    hsl(360, 72%, 62%)
+  );
+}
+
+.fuwari-hue-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 0.65rem;
+  height: 1.25rem;
+  border-radius: 0.25rem;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
 }
 
 /* ========== 自定义滚动条 ========== */
-
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -104,40 +173,20 @@ input, textarea, [contenteditable], .prose, code, pre {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(99, 102, 241, 0.3);
+  background: hsla(var(--hue), 50%, 50%, 0.32);
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.8);
+  background: var(--primary);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(99, 102, 241, 0.3) transparent;
-}
-
-/* ========== 背景渐变动画 ========== */
-
-@keyframes gradient-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.gradient-background {
-  background-size: 400% 400%;
-  animation: gradient-flow 15s ease infinite;
+  scrollbar-color: hsla(var(--hue), 50%, 50%, 0.32) transparent;
 }
 
 /* ========== 文字截断 ========== */
-
 .line-clamp-1 {
   display: -webkit-box;
   -webkit-line-clamp: 1;
@@ -152,32 +201,7 @@ input, textarea, [contenteditable], .prose, code, pre {
   overflow: hidden;
 }
 
-/* ========== 暗色模式背景增强 ========== */
-
-.dark body {
-  background: linear-gradient(135deg, #0f0b2e 0%, #1a1145 25%, #0d1b3e 50%, #1e1145 75%, #0f0b2e 100%);
-  background-size: 400% 400%;
-  animation: gradient-flow 20s ease infinite;
-}
-
-/* Live2D 看板娘层级 */
-#waifu {
-  z-index: 40 !important;
-}
-
-#waifu-toggle {
-  z-index: 40 !important;
-}
-
-/* 移动端隐藏看板娘 */
-@media (max-width: 767px) {
-  #waifu,
-  #waifu-toggle {
-    display: none !important;
-  }
-}
-
-/* Recharts 去掉点击黑框 + 交互样式 */
+/* ========== 兼容图表与公式组件 ========== */
 .recharts-wrapper *:focus,
 .recharts-wrapper *:focus-visible {
   outline: none !important;
@@ -188,35 +212,6 @@ input, textarea, [contenteditable], .prose, code, pre {
   outline: none !important;
 }
 
-.recharts-pie-sector {
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-}
-
-.recharts-pie-sector {
-  transition: transform 0.2s ease;
-  transform-origin: center;
-}
-
-.recharts-pie-sector:hover {
-  transform: scale(1.06);
-  filter: brightness(1.1);
-}
-
-.recharts-dot {
-  cursor: pointer;
-  transition: r 0.15s ease;
-}
-
-.recharts-dot:hover {
-  r: 6;
-}
-
-.recharts-tooltip-cursor {
-  stroke: rgba(99, 102, 241, 0.2) !important;
-}
-
-/* function-plot 坐标标签不被裁剪 */
 .function-plot svg {
   overflow: visible !important;
 }
@@ -225,14 +220,4 @@ input, textarea, [contenteditable], .prose, code, pre {
 .function-plot .axis-label {
   fill: rgba(148, 163, 184, 0.7);
   font-size: 11px;
-}
-
-@keyframes icon-jelly {
-  0%   { transform: rotate(0deg) scale(1); }
-  15%  { transform: rotate(8deg) scale(1.05); transform-origin: bottom right; }
-  30%  { transform: rotate(-10deg) scale(1.08); transform-origin: bottom left; }
-  45%  { transform: rotate(5deg) scale(1.04); transform-origin: bottom right; }
-  60%  { transform: rotate(-4deg) scale(1.02); transform-origin: bottom left; }
-  75%  { transform: rotate(2deg) scale(1.01); transform-origin: bottom right; }
-  100% { transform: rotate(0deg) scale(1); }
 }
